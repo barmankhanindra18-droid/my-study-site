@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTube - Data Saver Mode</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 { margin-bottom: 10px; color: var(--primary); }
+        p { color: #94a3b8; margin-bottom: 30px; }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: var(--card);
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover { background: #1d4ed8; }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: none; /* Hidden until link is pasted */
+        }
+
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .tips {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            text-align: left;
+        }
+
+        .tip-card {
+            background: var(--card);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>StudyTube</h1>
+    <p>Paste a YouTube link below to watch without distractions and save data.</p>
+
+    <div class="search-box">
+        <input type="text" id="videoLink" placeholder="Paste YouTube URL here (e.g. https://www.youtube.com/watch?v=...)">
+        <button onclick="loadVideo()">Start Learning</button>
+    </div>
+
+    <div class="video-container" id="playerWrapper">
+        <iframe id="videoPlayer" src="" allowfullscreen></iframe>
+    </div>
+
+    <div class="tips">
+        <div class="tip-card">
+            <strong>📉 Data Tip 1:</strong> Once the video starts, click the ⚙️ (Gear icon) and set quality to <b>144p or 240p</b> for lectures where you only need to listen.
+        </div>
+        <div class="tip-card">
+            <strong>🚫 No Ads:</strong> This embedded player minimizes data-heavy tracking and sidebar ads.
+        </div>
+        <div class="tip-card">
+            <strong>📚 Focus Mode:</strong> No recommended videos mean you stay focused on your course.
+        </div>
+    </div>
+</div>
+
+<script>
+    function loadVideo() {
+        const urlInput = document.getElementById('videoLink').value;
+        const playerWrapper = document.getElementById('playerWrapper');
+        const iframe = document.getElementById('videoPlayer');
+
+        // Extract Video ID
+        let videoId = '';
+        if (urlInput.includes('v=')) {
+            videoId = urlInput.split('v=')[1].split('&')[0];
+        } else if (urlInput.includes('youtu.be/')) {
+            videoId = urlInput.split('youtu.be/')[1].split('?')[0];
+        }
+
+        if (videoId) {
+            iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`;
+            playerWrapper.style.display = 'block';
+            window.scrollTo(0, playerWrapper.offsetTop - 20);
+        } else {
+            alert('Please enter a valid YouTube link.');
+        }
+    }
+</script>
+
+</body>
+</html>
